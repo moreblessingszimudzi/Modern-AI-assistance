@@ -416,3 +416,959 @@ img {
     width: 180%;
   }
 }
+
+/* SECOND SECTION */
+/* ================= BASE ================= */
+:root {
+  --bg: #4f6f8b; /* section background */
+  --card: #a9c3d8; /* product image background */
+  --white: #f2f7fb;
+  --muted: rgba(242, 247, 251, 0.55);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--white);
+  background: #5f7f98;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+ul {
+  list-style: none;
+}
+
+.mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.page {
+  width: min(92%, 1240px);
+  margin: 40px auto;
+}
+
+/* ================= SECTION 2: NEW COLLECTION ================= */
+.collection {
+  background: var(--bg);
+  padding: 70px 4% 90px;
+}
+
+/* ---------- Header row ---------- */
+.col-head {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr auto;
+  align-items: start;
+  gap: 24px;
+  margin-bottom: 50px;
+}
+.col-head h2 {
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.5px;
+  align-self: center;
+}
+.head-tags,
+.head-desc {
+  font-size: 9px;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-top: 8px;
+}
+.head-desc {
+  justify-self: start;
+}
+
+.filters-btn {
+  background: #f4f8fb;
+  color: #2e4a61;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 10px 26px;
+  border-radius: 10px;
+  align-self: center;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.filters-btn:hover {
+  transform: translateY(-2px);
+}
+.filters-btn.active {
+  background: #2e4a61;
+  color: #fff;
+}
+
+/* ---------- Grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 10px;
+  row-gap: 56px;
+}
+
+/* ---------- Aurora feature card ---------- */
+.feature {
+  grid-column: span 2;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 355 / 265;
+  background: linear-gradient(135deg, #2f4a63, #46667f);
+  border-radius: 28px 0 28px 0; /* top-left, top-right, bottom-right, bottom-left */
+  clip-path: inset(0 round 28px 0 28px 0);
+}
+.feature-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 28px 0 28px 0;
+}
+.feature-spray {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  pointer-events: none;
+  z-index: 1;
+
+  /* blue background becomes black, spray stays white */
+  filter: grayscale(1) brightness(0.7) contrast(6);
+  mix-blend-mode: screen; /* black disappears, white stays */
+
+  /* soften the edges so no box outline is left */
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    #000 45%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(ellipse at center, #000 45%, transparent 75%);
+}
+.feature-info {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-62%);
+  z-index: 2;
+}
+.feature-info h3 {
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 32px);
+  letter-spacing: -0.3px;
+  margin-bottom: 14px;
+}
+.feature-info sup {
+  font-size: 0.4em;
+  vertical-align: super;
+}
+
+.mini-cart {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mini-cart svg {
+  width: 36px;
+  height: 36px;
+  transition: transform 0.4s;
+}
+.mini-cart:hover svg {
+  transform: rotate(15deg);
+}
+.mini-cart span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mini-cart small {
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+.mini-cart strong {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* ---------- Product card ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img {
+  aspect-ratio: 176 / 265;
+  background: var(--card);
+  overflow: hidden;
+  /* cut corners: top-left + bottom-right */
+  clip-path: polygon(
+    16px 0,
+    100% 0,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    0 100%,
+    0 16px
+  );
+}
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.card:hover .card-img img {
+  transform: scale(1.05);
+}
+
+.card-info {
+  margin-top: 12px;
+  font-size: 8px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.card-info .name {
+  display: block;
+}
+.card-info .type {
+  display: block;
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 3px 0 5px;
+}
+.colors span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.colors i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.price {
+  display: block;
+  color: var(--muted);
+  font-size: 8px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1000px) {
+  .collection {
+    padding: 50px 5% 70px;
+  }
+
+  .col-head {
+    grid-template-columns: 1fr auto;
+    row-gap: 18px;
+  }
+  .col-head h2 {
+    grid-column: 1;
+  }
+  .filters-btn {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .head-tags,
+  .head-desc {
+    grid-row: 2;
+    padding-top: 0;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .feature {
+    grid-column: span 3;
+    aspect-ratio: 16 / 8;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 12px;
+    row-gap: 36px;
+  }
+  .feature {
+    grid-column: span 2;
+    aspect-ratio: 4 / 3;
+  }
+  .card-info,
+  .price {
+    font-size: 9px;
+  }
+}
+/* SECTION 3 */
+/* ================= SECTION 3: BUILT FOR COLD ================= */
+.banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1000 / 560;
+  background: linear-gradient(180deg, #4b6b86 0%, #567794 100%);
+}
+
+/* ---------- Mountain (bottom ~68%, peak rises toward the spray) ---------- */
+.banner-mountain {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 68%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 1;
+  mix-blend-mode: lighten; /* dark sky melts into the blue */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 20%);
+}
+
+/* ---------- Spray (top, bottom edge overlaps the peak) ---------- */
+.banner-spray {
+  position: absolute;
+  top: -4%;
+  left: 4%;
+  width: 100%;
+  height: 66%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom; /* bottom stays attached to the peak */
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.9;
+  filter: grayscale(1) brightness(0.7) contrast(6);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    #000 55%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 82%);
+}
+
+/* ---------- Left text (upper-left, beside the peak) ---------- */
+.banner-left {
+  position: absolute;
+  left: 4%;
+  top: 38%;
+  z-index: 3;
+  font-size: clamp(7px, 0.85vw, 11px);
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.banner-left span {
+  display: block;
+  margin-top: 1.1em;
+  font-size: 0.8em;
+  opacity: 0.6;
+}
+
+/* ---------- Right text (right edge, just under the spray) ---------- */
+.banner-right {
+  position: absolute;
+  right: 3.5%;
+  top: 53%;
+  z-index: 3;
+  font-size: clamp(7px, 0.85vw, 11px);
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* ---------- Headline (bottom-left) ---------- */
+.banner-title {
+  position: absolute;
+  left: 4%;
+  bottom: 5%;
+  z-index: 3;
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(28px, 4.2vw, 54px);
+  line-height: 1.02;
+  letter-spacing: -0.3px;
+  text-transform: uppercase;
+}
+
+/* ---------- Copyright + barcode (bottom-right) ---------- */
+.banner-copy {
+  position: absolute;
+  right: 3.5%;
+  bottom: 4%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  font-size: clamp(5px, 0.6vw, 8px);
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-align: right;
+}
+.barcode {
+  display: block;
+  width: clamp(60px, 8vw, 100px);
+  height: clamp(12px, 1.6vw, 20px);
+  background: repeating-linear-gradient(
+    90deg,
+    #f2f7fb 0 2px,
+    transparent 2px 3px,
+    #f2f7fb 3px 4px,
+    transparent 4px 7px,
+    #f2f7fb 7px 10px,
+    transparent 10px 11px
+  );
+}
+
+/* ================= TABLET ================= */
+@media (max-width: 1000px) {
+  .banner {
+    aspect-ratio: 1000 / 640;
+  }
+  .banner-left,
+  .banner-right {
+    font-size: 10px;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 700px) {
+  .banner {
+    aspect-ratio: auto;
+    min-height: 680px;
+  }
+
+  .banner-spray {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 3%;
+    width: 150%;
+    height: 38%;
+  }
+  .banner-mountain {
+    height: 56%;
+  }
+
+  .banner-left {
+    top: 36%;
+    font-size: 9px;
+  }
+  .banner-right {
+    top: 50%;
+    right: 5%;
+    font-size: 9px;
+  }
+
+  .banner-title {
+    font-size: clamp(30px, 10vw, 46px);
+    bottom: 9%;
+  }
+  .banner-copy {
+    left: 4%;
+    right: auto;
+    bottom: 3%;
+  }
+}
+
+/* ANOTHER SECTIONS////// */
+/* ================= PAGE 2: BASE ================= */
+:root {
+  --light: #b1c7de;
+  --light-2: #b9cee5;
+  --ink: #3f5e79;
+}
+
+.page2 {
+  container-type: inline-size; /* lets us size things with cqw */
+  background: var(--light);
+  color: var(--ink);
+  overflow: hidden;
+}
+.page2 ul {
+  list-style: none;
+}
+
+.panel {
+  container-type: inline-size; /* cqw inside = % of the dark panel's width */
+  width: min(92%, 1240px);
+  margin: 0 auto;
+  background: var(--bg);
+  color: var(--white);
+}
+
+/* ================= SECTION 4: INTRO STRIP ================= */
+.p2-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 2cqw;
+  padding: 2.6cqw 2.4cqw 7.4cqw;
+}
+.p2-label {
+  font-size: clamp(8px, 0.95cqw, 12px);
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+.p2-label.l-right {
+  justify-self: end;
+}
+
+.p2-title {
+  grid-column: 1;
+  margin-top: 5.4cqw;
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(34px, 7cqw, 104px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--bg);
+}
+.p2-note {
+  grid-column: 2;
+  align-self: end;
+  text-align: right;
+  font-size: clamp(8px, 0.95cqw, 12px);
+  line-height: 1.7;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+
+/* ================= SECTION 5: MANIFESTO ================= */
+.manifesto {
+  padding: 5.1cqw 4.1cqw 9cqw;
+}
+
+.m-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.6cqw;
+  font-size: clamp(6px, 0.95cqw, 11px);
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+.m-top ul {
+  text-align: right;
+}
+
+.m-stage {
+  position: relative;
+}
+
+.m-barcode {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+}
+.m-barcode .barcode {
+  width: 7.6cqw;
+  height: 1.4cqw;
+}
+.m-barcode small {
+  display: block;
+  margin-top: 0.7cqw;
+  font-size: clamp(5px, 0.75cqw, 9px);
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+/* three cards touching: small | big | small */
+.m-cards {
+  position: relative;
+  left: 1.4cqw;
+  width: 57cqw;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 80fr 176fr 78fr;
+  align-items: start;
+}
+.m-card {
+  overflow: hidden;
+  background: var(--card);
+}
+.m-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.m-card.small {
+  aspect-ratio: 2 / 3;
+  margin-top: 7.2cqw;
+}
+.m-card.main {
+  aspect-ratio: 176 / 237;
+}
+
+/* headlines sit on the bottom edge of the big card */
+.m-left,
+.m-right {
+  position: absolute;
+  bottom: -0.4cqw;
+  z-index: 4;
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(20px, 4.6cqw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.m-left {
+  left: 0;
+  width: 32.7cqw;
+}
+.m-left .l1 {
+  display: block;
+  text-align: right;
+  padding-right: 6.9cqw;
+}
+.m-left .l2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5cqw;
+}
+
+.m-right {
+  right: 0;
+  text-align: right;
+}
+.m-right span {
+  display: block;
+}
+
+.m-text {
+  width: 54cqw;
+  margin: 3.9cqw auto 0;
+  text-align: center;
+  font-size: clamp(6px, 1.05cqw, 12px);
+  line-height: 1.55;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* ================= SECTION 6: WHEN THE COLD HITS ================= */
+.hits {
+  position: relative;
+  height: 66.7cqw;
+}
+.hits > * {
+  position: absolute;
+}
+
+.hits-note {
+  right: 3.9cqw;
+  top: 7.9cqw;
+  text-align: right;
+  font-size: clamp(5px, 0.85cqw, 10px);
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+
+.hits-title {
+  left: 4.1cqw;
+  top: 7.6cqw;
+  z-index: 1;
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(22px, 6.1cqw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.hits-title span {
+  opacity: 0.55;
+}
+
+.hits-sub {
+  right: 3.9cqw;
+  top: 49.7cqw;
+  z-index: 1;
+  text-align: right;
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(22px, 6.5cqw, 84px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.4), #fff 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.hits-jacket {
+  left: 29cqw;
+  top: 12.3cqw;
+  width: 41cqw;
+  max-width: none;
+  z-index: 2;
+  filter: drop-shadow(0 3cqw 3cqw rgba(20, 40, 60, 0.35));
+}
+
+.hits-spray {
+  left: 26.4cqw;
+  top: 43.7cqw;
+  width: 17cqw;
+  max-width: none;
+  z-index: 3;
+  pointer-events: none;
+  /* removes a baked-in background. Delete these 2 lines if your PNG is already transparent */
+  filter: grayscale(1) brightness(0.7) contrast(6);
+  mix-blend-mode: screen;
+}
+
+.hits-list {
+  left: 4.1cqw;
+  top: 44.5cqw;
+  font-size: clamp(5px, 0.85cqw, 10px);
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+
+.hits-cart {
+  left: 77.6cqw;
+  top: 30.5cqw;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+}
+.hits-cart svg {
+  width: 8.6cqw;
+  height: 8.6cqw;
+  transition: transform 0.4s;
+}
+.hits-cart:hover svg {
+  transform: rotate(15deg);
+}
+.hits-cart span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4cqw;
+}
+.hits-cart small {
+  font-size: clamp(5px, 0.85cqw, 10px);
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+.hits-cart strong {
+  font-size: clamp(11px, 2cqw, 26px);
+  font-weight: 400;
+}
+
+.hits-tag {
+  left: 4.1cqw;
+  top: 61cqw;
+  font-size: clamp(5px, 0.8cqw, 10px);
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+}
+
+/* ================= SECTION 7: COLD OPS INVENTORY ================= */
+.inventory {
+  padding: 5.5cqw 4.1cqw 6.5cqw;
+}
+
+.inv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3.8cqw;
+}
+.inv-head h2 {
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(22px, 4.6cqw, 58px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.inv-head .filters-btn {
+  font-size: clamp(7px, 0.95cqw, 11px);
+  padding: 0.7cqw 1.9cqw;
+  border-radius: 0.7cqw;
+}
+
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.95cqw;
+}
+.inv-grid .card-info {
+  font-size: clamp(6px, 0.9cqw, 10px);
+}
+.inv-grid .price {
+  font-size: clamp(6px, 0.85cqw, 10px);
+}
+
+/* ================= SECTION 8: FOOTER ================= */
+
+/* ================= PAGE 2: MOBILE ================= */
+@media (max-width: 700px) {
+  .panel,
+  .f-inner {
+    width: 100%;
+  }
+
+  .p2-top {
+    padding-bottom: 10cqw;
+  }
+  .p2-title {
+    font-size: 11cqw;
+    margin-top: 8cqw;
+  }
+  .p2-note {
+    font-size: 8px;
+  }
+
+  /* manifesto */
+  .manifesto {
+    padding: 8cqw 6cqw 12cqw;
+  }
+  .m-top {
+    font-size: 9px;
+    margin-bottom: 6cqw;
+  }
+  .m-barcode {
+    display: none;
+  }
+  .m-cards {
+    width: 100%;
+    left: 0;
+    grid-template-columns: 1fr 2.2fr 1fr;
+  }
+  .m-card.small {
+    margin-top: 10cqw;
+  }
+
+  .m-left,
+  .m-right {
+    position: static;
+    width: auto;
+    text-align: center;
+    font-size: clamp(26px, 9.5cqw, 40px);
+  }
+  .m-left {
+    margin-top: 7cqw;
+  }
+  .m-left .l1 {
+    padding-right: 0;
+    text-align: center;
+  }
+  .m-left .l2 {
+    justify-content: center;
+    gap: 0.35em;
+  }
+  .m-text {
+    width: 100%;
+    font-size: 8px;
+    margin-top: 7cqw;
+  }
+
+  /* when the cold hits */
+  .hits {
+    height: 150cqw;
+  }
+  .hits-note,
+  .hits-list {
+    display: none;
+  }
+  .hits-title {
+    left: 6cqw;
+    top: 8cqw;
+    font-size: 12cqw;
+  }
+  .hits-cart {
+    left: auto;
+    right: 5cqw;
+    top: 14cqw;
+  }
+  .hits-cart svg {
+    width: 14cqw;
+    height: 14cqw;
+  }
+  .hits-cart strong {
+    font-size: 13px;
+  }
+  .hits-cart small {
+    font-size: 7px;
+  }
+  .hits-jacket {
+    left: 10cqw;
+    top: 40cqw;
+    width: 84cqw;
+  }
+  .hits-spray {
+    left: 2cqw;
+    top: 108cqw;
+    width: 32cqw;
+  }
+  .hits-sub {
+    right: 5cqw;
+    top: 100cqw;
+    font-size: 10.5cqw;
+  }
+  .hits-tag {
+    left: 6cqw;
+    top: 142cqw;
+    font-size: 8px;
+  }
+
+  /* inventory */
+  .inventory {
+    padding: 10cqw 6cqw 12cqw;
+  }
+  .inv-head h2 {
+    font-size: 9cqw;
+  }
+  .inv-head .filters-btn {
+    font-size: 9px;
+    padding: 6px 14px;
+    border-radius: 6px;
+  }
+  .inv-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4cqw;
+    row-gap: 8cqw;
+  }
+  .inv-grid .card-info,
+  .inv-grid .price {
+    font-size: 9px;
+  }
+}
