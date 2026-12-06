@@ -1715,7 +1715,16 @@ ul {
     transition: none;
   }
 }
+@media (max-width: 700px) {
+  .phone {
+    display: none;
+  }
 
+  /* the mountain no longer needs to be so tall without the phones */
+  .f-mountain {
+    height: 70cqw;
+  }
+}
 /* oopps */
 /* crop each image down to the phone's own rounded outline */
 .phone {
