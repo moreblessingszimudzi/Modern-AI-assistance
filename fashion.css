@@ -1082,6 +1082,24 @@ ul {
   text-transform: uppercase;
   opacity: 0.8;
 }
+/* ---------- manifesto cards: rotation animation (add-on) ---------- */
+.m-card {
+  position: relative;
+  cursor: pointer;
+  will-change: transform;
+}
+.m-card.main {
+  z-index: 3;
+  cursor: default;
+}
+.m-card.small {
+  z-index: 2;
+  filter: brightness(0.9);
+}
+.m-card img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
 
 /* ================= SECTION 6: WHEN THE COLD HITS ================= */
 .hits {
@@ -1371,4 +1389,351 @@ ul {
   .inv-grid .price {
     font-size: 9px;
   }
+}
+
+/* ================= SECTION 8: FOOTER ================= */
+.footer {
+  container-type: inline-size; /* cqw here = % of the page width */
+  position: relative;
+  background: var(--light);
+}
+
+/* ---------- light panel (top strip + giant text) ---------- */
+.f-inner {
+  container-type: inline-size;
+  position: relative;
+  z-index: 3; /* sits on top of the mountain */
+  width: min(92%, 1240px);
+  margin: 0 auto;
+  background: var(--light-2);
+  color: var(--ink);
+}
+
+.f-top {
+  height: 13.9cqw;
+  padding: 3.9cqw 3.9cqw 0;
+  display: grid;
+  grid-template-columns: 40fr 33fr 19.5fr 7.5fr;
+  font-size: clamp(6px, 0.85cqw, 11px);
+  line-height: 1.45;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.f-top a {
+  color: inherit;
+}
+
+.f-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1cqw;
+}
+.f-addr {
+  margin-top: 2.2cqw;
+}
+.f-addr + .f-addr {
+  margin-top: 1.6cqw;
+}
+
+.barcode.dark {
+  display: block;
+  width: 11cqw;
+  height: 2.1cqw;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #3f5e79 0 2px,
+    transparent 2px 3px,
+    #3f5e79 3px 4px,
+    transparent 4px 7px,
+    #3f5e79 7px 10px,
+    transparent 10px 11px
+  );
+}
+
+/* newsletter */
+.f-news p {
+  margin-top: 0.4cqw;
+}
+.f-form {
+  display: flex;
+  align-items: center;
+  width: 12cqw;
+  margin-top: 3cqw;
+  border-bottom: 1px solid var(--ink);
+}
+.f-form input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  font: inherit;
+  padding: 0.4cqw 0;
+}
+.f-form input::placeholder {
+  color: var(--ink);
+  opacity: 0.6;
+}
+.f-form button {
+  color: var(--ink);
+  font-size: 1.3em;
+  padding: 0 0.2cqw;
+  transition: transform 0.25s;
+}
+.f-form button:hover {
+  transform: translateX(3px);
+}
+
+/* links */
+.f-links li {
+  line-height: 1.6;
+}
+.f-links a {
+  transition: opacity 0.2s;
+}
+.f-links a:hover {
+  opacity: 0.55;
+}
+
+/* logo + socials */
+.f-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3.2cqw;
+}
+.f-logo {
+  font-family: "Permanent Marker", cursive;
+  font-size: clamp(16px, 2.1cqw, 28px);
+  letter-spacing: -1px;
+}
+.f-social {
+  display: flex;
+  gap: 0.6cqw;
+}
+.f-social a {
+  width: clamp(14px, 1.4cqw, 20px);
+  height: clamp(14px, 1.4cqw, 20px);
+  background: var(--ink);
+  color: var(--light-2);
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s;
+}
+.f-social a:hover {
+  transform: translateY(-2px);
+}
+.f-social svg {
+  width: 62%;
+  height: 62%;
+}
+
+/* ---------- giant text + jumping models ---------- */
+.f-giant {
+  position: relative;
+  height: 31cqw;
+}
+
+.f-giant h2 {
+  position: absolute;
+  left: 3.9cqw;
+  top: 9cqw;
+  width: max-content;
+  white-space: nowrap;
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: 14.5cqw; /* script.js refits it to the exact width */
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--bg);
+}
+
+.jumper {
+  position: absolute;
+  max-width: none;
+  z-index: 2;
+  filter: drop-shadow(0 1cqw 1.2cqw rgba(30, 50, 80, 0.3));
+  animation: float 5s ease-in-out infinite;
+}
+.j1 {
+  left: 8.6cqw;
+  top: 6.8cqw;
+  width: 13.6cqw;
+  animation-delay: 0s;
+}
+.j2 {
+  left: 30.6cqw;
+  top: 11.5cqw;
+  width: 15.2cqw;
+  animation-delay: -1.6s;
+}
+.j3 {
+  left: 55.8cqw;
+  top: 0;
+  width: 10.5cqw;
+  animation-delay: -3.1s;
+}
+.j4 {
+  left: 77.3cqw;
+  top: 6.8cqw;
+  width: 15.7cqw;
+  animation-delay: -4.2s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-0.9cqw) rotate(1.2deg);
+  }
+}
+
+/* ---------- mountain + phones ---------- */
+.f-mountain {
+  position: relative;
+  z-index: 1;
+  height: 58cqw;
+  margin-top: -3.6cqw; /* tucks the ridge under the panel */
+  overflow: hidden;
+}
+.f-mountain-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 9%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jumper {
+    animation: none;
+  }
+  .footer.armed .phone {
+    transition: none;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+  .f-inner {
+    width: 100%;
+  }
+
+  .f-top {
+    height: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 7cqw 4cqw;
+    padding: 8cqw 6cqw;
+    font-size: 9px;
+  }
+  .barcode.dark {
+    width: 20cqw;
+    height: 4cqw;
+  }
+  .f-form {
+    width: 100%;
+    margin-top: 5cqw;
+  }
+  .f-right {
+    align-items: flex-start;
+    gap: 5cqw;
+  }
+  .f-logo {
+    font-size: 22px;
+  }
+  .f-social a {
+    width: 20px;
+    height: 20px;
+  }
+
+  .f-giant {
+    height: 42cqw;
+  }
+
+  .f-mountain {
+    height: 120cqw;
+    margin-top: -2cqw;
+  }
+}
+
+/* ================= FOOTER PHONES ================= */
+.phone {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  height: auto;
+  max-width: none;
+  filter: drop-shadow(0 3cqw 4cqw rgba(15, 30, 50, 0.45));
+}
+
+.p1 {
+  left: 9cqw;
+  top: 29cqw;
+  width: 26cqw;
+}
+.p2 {
+  left: 68.8cqw;
+  top: 32cqw;
+  width: 20.7cqw;
+}
+.p3 {
+  left: 40cqw;
+  top: 50.2cqw;
+  width: 20.4cqw;
+}
+
+/* rise into view (only active when the script runs) */
+.footer.armed .phone {
+  opacity: 0;
+  transform: translateY(6cqw);
+  transition:
+    opacity 0.9s ease,
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.footer.armed .phone.in {
+  opacity: 1;
+  transform: none;
+}
+.footer.armed .p2 {
+  transition-delay: 0.15s;
+}
+.footer.armed .p3 {
+  transition-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer.armed .phone {
+    transition: none;
+  }
+}
+
+/* oopps */
+/* crop each image down to the phone's own rounded outline */
+.phone {
+  filter: none; /* a shadow would be clipped anyway */
+}
+.p1 {
+  clip-path: inset(6% 20% 0 21% round 2.6cqw);
+}
+.p2 {
+  clip-path: inset(7% 8% 0 8% round 2.6cqw);
+}
+.p3 {
+  clip-path: inset(8% 23% 0 25% round 2.2cqw);
+}
+/* remove the thin band between hero and New Collection */
+.hero {
+  background:
+    linear-gradient(to bottom, transparent 70%, var(--bg) 100%),
+    radial-gradient(ellipse at 70% 40%, #7fa0b9 0%, transparent 55%),
+    linear-gradient(135deg, #2c4358 0%, #46667f 55%, #5d7f98 100%);
 }
