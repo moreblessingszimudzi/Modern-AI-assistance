@@ -1746,3 +1746,14 @@ ul {
     radial-gradient(ellipse at 70% 40%, #7fa0b9 0%, transparent 55%),
     linear-gradient(135deg, #2c4358 0%, #46667f 55%, #5d7f98 100%);
 }
+/* ===== inner pages (catalog, puffers, ...) ===== */
+.sub-top {
+  position: relative;
+  height: 90px;
+  background: linear-gradient(135deg, #2c4358 0%, #46667f 55%, #5d7f98 100%);
+}
+.nav-links a.active {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

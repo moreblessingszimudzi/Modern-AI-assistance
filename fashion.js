@@ -1,6 +1,8 @@
 // Size / colour selection
 ["sizeRow", "colourRow"].forEach((id) => {
   const row = document.getElementById(id);
+  if (!row) return;
+
   row.querySelectorAll(".opt").forEach((btn) => {
     btn.addEventListener("click", () => {
       row.querySelectorAll(".opt").forEach((b) => b.classList.remove("active"));
@@ -100,11 +102,12 @@ const products = [
 // ---------- render ----------
 const grid = document.getElementById("productGrid");
 
-products.forEach((p) => {
-  const card = document.createElement("article");
-  card.className = "card";
+if (grid)
+  products.forEach((p) => {
+    const card = document.createElement("article");
+    card.className = "card";
 
-  card.innerHTML = `
+    card.innerHTML = `
     <div class="card-img">
       <img src="${p.img}" alt="${p.name} ${p.type}" loading="lazy">
     </div>
@@ -120,14 +123,15 @@ products.forEach((p) => {
           .join("")}
       </div>
       <span class="price">${p.price}</span>
+            <button class="card-add" data-add data-name="${p.name}" data-price="${p.price.replace(/[$,]/g, "")}" data-img="${p.img}">ADD TO CART +</button>
     </div>
   `;
 
-  grid.appendChild(card);
-});
+    grid.appendChild(card);
+  });
 
 // ---------- filters button (visual toggle for now) ----------
-document.getElementById("filtersBtn").addEventListener("click", (e) => {
+document.getElementById("filtersBtn")?.addEventListener("click", (e) => {
   e.currentTarget.classList.toggle("active");
 });
 
@@ -187,10 +191,11 @@ const inventory = [
 
 const invGrid = document.getElementById("invGrid");
 
-inventory.forEach((p) => {
-  const card = document.createElement("article");
-  card.className = "card";
-  card.innerHTML = `
+if (invGrid)
+  inventory.forEach((p) => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
     <div class="card-img">
       <img src="${p.img}" alt="${p.name} ${p.type}" loading="lazy">
     </div>
@@ -206,12 +211,13 @@ inventory.forEach((p) => {
           .join("")}
       </div>
       <span class="price">${p.price}</span>
+            <button class="card-add" data-add data-name="${p.name}" data-price="${p.price.replace(/[$,]/g, "")}" data-img="${p.img}">ADD TO CART +</button>
     </div>
   `;
-  invGrid.appendChild(card);
-});
+    invGrid.appendChild(card);
+  });
 
-document.getElementById("invFilters").addEventListener("click", (e) => {
+document.getElementById("invFilters")?.addEventListener("click", (e) => {
   e.currentTarget.classList.toggle("active");
 });
 

@@ -1,0 +1,202 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #5f7690, #748ea7);
+  color: white;
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 35px 8%;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: "Oswald", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 50px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+.hero {
+  width: 85%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80vh;
+}
+
+.content {
+  max-width: 500px;
+}
+
+.series {
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.hero h1 {
+  font-family: "Oswald", sans-serif;
+  font-size: 6rem;
+  line-height: 0.9;
+  margin: 25px 0;
+}
+
+.options {
+  margin: 30px 0;
+}
+
+.options p {
+  margin-bottom: 10px;
+  color: #d9e3ee;
+}
+
+.options span {
+  margin-right: 15px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.buy {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.buy button {
+  padding: 15px 35px;
+  border: none;
+  background: white;
+  color: #445b73;
+  cursor: pointer;
+  border-radius: 40px;
+  font-weight: 700;
+}
+
+.buy h2 {
+  font-size: 2rem;
+}
+
+.hero-image img {
+  width: 650px;
+  max-width: 100%;
+}
+
+.products {
+  width: 85%;
+  margin: 100px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+}
+
+.card h3 {
+  margin-top: 20px;
+  font-family: "Oswald", sans-serif;
+}
+
+.card p {
+  margin-top: 10px;
+}
+
+.technology {
+  width: 85%;
+  margin: 120px auto;
+}
+
+.technology h2 {
+  text-align: center;
+  font-family: "Oswald", sans-serif;
+  font-size: 4rem;
+  margin-bottom: 60px;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.tech-grid div {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tech-grid h3 {
+  margin-bottom: 15px;
+  font-family: "Oswald", sans-serif;
+}
+
+footer {
+  text-align: center;
+  padding: 120px 20px;
+}
+
+footer h2 {
+  font-size: 3rem;
+  font-family: "Oswald", sans-serif;
+  line-height: 1.2;
+}
+
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 4rem;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-grid {
+    grid-template-columns: 1fr;
+  }
+
+  nav ul {
+    gap: 20px;
+  }
+}
