@@ -3,119 +3,379 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FRZN | Boots</title>
-
-    <link rel="stylesheet" href="boots.css" />
-
+    <title>BOOTS | FRZN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Permanent+Marker&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="fashion.css" />
+    <link rel="stylesheet" href="cart.css" />
+    <style>
+      /* shows "[ BOOT PHOTO ]" until a real photo loads. Delete this rule once all photos are added. */
+      .card-img {
+        position: relative;
+      }
+      .card-img::before {
+        content: "[ BOOT PHOTO ]";
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font:
+          500 9px "JetBrains Mono",
+          monospace;
+        letter-spacing: 0.1em;
+        color: #2e4a61;
+        opacity: 0.55;
+      }
+      .card-img img {
+        position: relative;
+      }
+
+      /* specs panel */
+      .specs {
+        padding: 5.5cqw 4.1cqw 6.5cqw;
+      }
+      .specs h2 {
+        font-family: "Anton", "Arial Narrow", sans-serif;
+        font-weight: 400;
+        font-size: clamp(22px, 4.6cqw, 58px);
+        line-height: 1;
+        letter-spacing: -0.02em;
+        margin-bottom: 3.8cqw;
+      }
+      .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.95cqw;
+      }
+      .spec {
+        border: 1px solid var(--line);
+        padding: 2cqw 1.6cqw;
+      }
+      .spec small {
+        display: block;
+        font-size: clamp(6px, 0.9cqw, 10px);
+        letter-spacing: 0.08em;
+        opacity: 0.6;
+        margin-bottom: 1.4cqw;
+      }
+      .spec strong {
+        font-family: "Anton", "Arial Narrow", sans-serif;
+        font-weight: 400;
+        font-size: clamp(14px, 2.2cqw, 28px);
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+      }
+      .spec p {
+        margin-top: 1cqw;
+        font-size: clamp(6px, 0.85cqw, 10px);
+        line-height: 1.5;
+        letter-spacing: 0.05em;
+        opacity: 0.75;
+      }
+      @media (max-width: 700px) {
+        .spec-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 3cqw;
+        }
+        .spec {
+          padding: 4cqw;
+        }
+        .spec small,
+        .spec p {
+          font-size: 9px;
+        }
+        .spec strong {
+          font-size: 20px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="logo">FRZN</div>
+    <div class="page">
+      <!-- TOP BAR -->
+      <div class="sub-top">
+        <header class="nav">
+          <a href="index.html" class="logo">FRZN</a>
+          <nav class="nav-links">
+            <a href="catalog.html">[ CATALOG ]</a>
+            <a href="puffers.html">[ PUFFERS ]</a>
+            <a href="boots.html" class="active">[ BOOTS ]</a>
+            <a href="about.html">[ ABOUT US ]</a>
+            <a href="news.html">[ NEWS ]</a>
+          </nav>
+          <div class="nav-icons">
+            <button class="sq-btn" aria-label="Search">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              >
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="M20 20l-4-4" />
+              </svg>
+            </button>
+            <button class="sq-btn" aria-label="Cart">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 8h14l-1 12H6L5 8z" />
+                <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+              </svg>
+            </button>
+          </div>
+        </header>
+      </div>
 
-        <ul>
-          <li><a href="catalog.html">CATALOG</a></li>
-          <li><a href="puffers.html">PUFFERS</a></li>
-          <li><a href="boots.html">BOOTS</a></li>
-          <li><a href="about.html">ABOUT US</a></li>
-          <li><a href="news.html">NEWS</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <section class="hero">
-      <div class="content">
-        <span class="series">SERIES : ARCTIC FOOTWEAR</span>
-
-        <h1>
-          COLLECTION <br />
-          FROST 01™
-        </h1>
-
-        <div>
-          <p>SIZE</p>
-
-          <span class="size-option">39</span>
-          <span class="size-option">40</span>
-          <span class="size-option">41</span>
-          <span class="size-option">42</span>
-          <span class="size-option">43</span>
-          <span class="size-option">44</span>
+      <!-- BOOTS COLLECTION -->
+      <section class="collection">
+        <div class="col-head">
+          <h2>BOOTS</h2>
+          <ul class="head-tags mono">
+            <li>[ NEW COLLECTION ]</li>
+            <li>[ SERIES_02 ]</li>
+            <li>[ BOOTS ]</li>
+          </ul>
+          <ul class="head-desc mono">
+            <li>WINTER BOOTS</li>
+            <li>ICE-GRIP SOLES</li>
+            <li>ALL-TERRAIN</li>
+            <li>EXTREME COLD LINE</li>
+          </ul>
+          <button class="filters-btn mono" id="filtersBtn">FILTERS</button>
         </div>
-        <div>
-          <p>COLOUR</p>
 
-          <span class="color-option">WHITE</span>
-          <span class="color-option">SILVER</span>
-          <span class="color-option">BLACK</span>
+        <div class="grid" id="bootGrid">
+          <!-- flagship card: replace boot-feature.jpg with your photo -->
+          <article class="feature">
+            <img
+              class="feature-img"
+              src="assets/images/boot-feature.jpg"
+              alt="Altitude boot"
+              onerror="this.style.display = 'none'"
+            />
+            <img
+              class="feature-spray"
+              src="assets/images/white spray aurora.png"
+              alt=""
+            />
+            <div class="feature-info">
+              <h3>ALTITUDE<sup>™</sup></h3>
+              <a
+                href="#"
+                class="mini-cart"
+                data-add
+                data-name="ALTITUDE"
+                data-price="449.99"
+                data-img="assets/images/boot-feature.jpg"
+              >
+                <svg
+                  viewBox="0 0 100 100"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polygon
+                    points="50,2 79,11 97,35 97,65 79,89 50,98 21,89 3,65 3,35 21,11"
+                  />
+                  <path
+                    d="M38 62L62 38M44 38h18v18"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span
+                  ><small class="mono">ADD TO CART</small
+                  ><strong class="mono">$449.99</strong></span
+                >
+              </a>
+            </div>
+          </article>
+          <!-- boot cards are added here by the script at the bottom -->
         </div>
+      </section>
 
-        <div class="buy">
-          <button id="cartBtn">ADD TO CART</button>
-          <h2>$499.99</h2>
+      <!-- MOUNTAIN BANNER -->
+      <section class="banner">
+        <img
+          class="banner-spray"
+          src="assets/images/section 3 white spray.png"
+          alt=""
+        />
+        <img
+          class="banner-mountain"
+          src="assets/images/section 3 mountain.png"
+          alt="Snowy mountain peak"
+        />
+        <p class="banner-left mono">
+          FRZN BOOTS WERE BORN<br />ON ICE, NOT IN A STUDIO.<br />EVERY SOLE
+          TESTED FOR GRIP,<br />EVERY SEAM FOR SILENCE.
+          <span>[ PROTOCOL: GROUND OPS_01 ]</span>
+        </p>
+        <p class="banner-right mono">
+          FOR THOSE WHO<br />WALK FIRST.<br />NOT FOR THE CROWD
+        </p>
+        <h2 class="banner-title">
+          GRIP THE ICE<br />OWN THE ALTITUDE<br />WALK ABOVE
+        </h2>
+        <div class="banner-copy mono">
+          <p>©2025 FRZN WEAR<br />ALL RIGHTS RESERVED</p>
+          <i class="barcode"></i>
         </div>
+      </section>
 
-        <div class="selected-info">
-          <p id="selectionText">Selected: Size 39 | White</p>
+      <!-- SPECS -->
+      <div class="page2">
+        <div class="panel">
+          <section class="specs">
+            <h2>BOOT SPECS</h2>
+            <div class="spec-grid mono">
+              <div class="spec">
+                <small>[ WARMTH ]</small><strong>RATED -40°</strong>
+                <p>THERMAL LINING AND SEALED INSOLE.</p>
+              </div>
+              <div class="spec">
+                <small>[ GRIP ]</small><strong>DEEP-LUG SOLE</strong>
+                <p>BUILT TO HOLD ON ICE AND PACKED SNOW.</p>
+              </div>
+              <div class="spec">
+                <small>[ SHELL ]</small><strong>WATERPROOF</strong>
+                <p>WIND-SEALED SEAMS, NO WET FEET.</p>
+              </div>
+              <div class="spec">
+                <small>[ FIT ]</small><strong>ANKLE LOCK</strong>
+                <p>STRUCTURED SUPPORT FOR LONG CLIMBS.</p>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
 
-      <div class="hero-image">
-        <img src="images/boot-main.png" alt="" />
-      </div>
-    </section>
-
-    <section class="products">
-      <div class="card">
-        <img src="images/boot1.png" alt="" />
-        <h3>FROST 01™</h3>
-        <p>$499.99</p>
-      </div>
-
-      <div class="card">
-        <img src="images/boot2.png" alt="" />
-        <h3>ARCTIC RUNNER™</h3>
-        <p>$529.99</p>
-      </div>
-
-      <div class="card">
-        <img src="images/boot3.png" alt="" />
-        <h3>GLACIER PRO™</h3>
-        <p>$589.99</p>
-      </div>
-    </section>
-
-    <section class="technology">
-      <h2>ARCTIC PERFORMANCE</h2>
-
-      <div class="tech-grid">
-        <div>
-          <h3>THERMAL LOCK™</h3>
-          <p>Retains heat in extreme climates.</p>
+      <!-- FOOTER -->
+      <footer class="footer" id="footer">
+        <div class="f-inner">
+          <div class="f-top mono">
+            <div class="f-left">
+              <div class="f-brand">
+                <i class="barcode dark"></i>
+                <p>©2025 FRZN WEAR<br />ALL RIGHTS RESERVED</p>
+              </div>
+              <p class="f-addr">
+                WAREHOUSE ZONE / INDUSTRIAL<br />PIER / COLD STORAGE DISTRICT
+              </p>
+              <p class="f-addr">419 PIER AVE, BROOKLYN, NY</p>
+            </div>
+            <div class="f-news">
+              <p>NEWSLETTER SIGN UP<br />BE THE FIRST WHO KNOWS</p>
+              <form class="f-form" id="newsForm">
+                <input
+                  type="email"
+                  placeholder="EMAIL"
+                  required
+                  aria-label="Email address"
+                />
+                <button type="submit" aria-label="Subscribe">→</button>
+              </form>
+            </div>
+            <ul class="f-links">
+              <li><a href="catalog.html">[ CATALOG ]</a></li>
+              <li><a href="puffers.html">[ PUFFERS ]</a></li>
+              <li><a href="boots.html">[ BOOTS ]</a></li>
+              <li><a href="about.html">[ ABOUT US ]</a></li>
+              <li><a href="news.html">[ NEWS ]</a></li>
+            </ul>
+            <div class="f-right">
+              <a href="index.html" class="f-logo">FRZN</a>
+              <div class="f-social">
+                <a
+                  href="https://www.instagram.com/mz_kayz_offy/"
+                  aria-label="Instagram"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                  >
+                    <rect x="4" y="4" width="16" height="16" rx="4" />
+                    <circle cx="12" cy="12" r="3.5" /></svg
+                ></a>
+                <a
+                  href="https://web.facebook.com/more.zimudzi.9"
+                  aria-label="Facebook"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"
+                    /></svg
+                ></a>
+                <a href="#" aria-label="Twitter"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="f-giant">
+            <h2>FRZN PUFFERS</h2>
+            <img class="jumper j1" src="assets/images/jumper j1.png" alt="" />
+            <img
+              class="jumper j2"
+              src="assets/images/jumper j2 img.png"
+              alt=""
+            />
+            <img
+              class="jumper j3"
+              src="assets/images/jumper j3 img.png"
+              alt=""
+            />
+            <img
+              class="jumper j4"
+              src="assets/images/jumper j4 img.png"
+              alt=""
+            />
+          </div>
         </div>
-
-        <div>
-          <h3>ICE TRACTION™</h3>
-          <p>Engineered grip for frozen terrains.</p>
+        <div class="f-mountain">
+          <img
+            class="f-mountain-img"
+            src="assets/images/footer mountain.footer.png"
+            alt="Snowy mountain range"
+          />
+          <img
+            class="phone p1"
+            src="assets/images/remake phone 1.png"
+            alt="FRZN mobile site: manifesto"
+          />
+          <img
+            class="phone p2"
+            src="assets/images/last phone image.png"
+            alt="FRZN mobile site: when the cold hits"
+          />
+          <img
+            class="phone p3"
+            src="assets/images/footer phone 2.jpg"
+            alt="FRZN mobile site: inventory"
+          />
         </div>
+      </footer>
+    </div>
 
-        <div>
-          <h3>WATER SHIELD™</h3>
-          <p>Maximum waterproof protection.</p>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <h2>
-        BUILT FOR THE COLD.<br />
-        DESIGNED FOR THE FUTURE.
-      </h2>
-    </footer>
+    <script src="cart.js"></script>
+    <script src="fashion.js"></script>
     <script src="boots.js"></script>
+    <script src="search.js"></script>
+    <script src="filters.js"></script>
   </body>
 </html>

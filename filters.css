@@ -1,0 +1,94 @@
+/* filters.css: the panel that opens when you click FILTERS. Loaded automatically by filters.js. */
+.flt {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 40px;
+  margin-bottom: 30px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+}
+.flt.open {
+  display: flex;
+}
+
+.flt-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.flt-label {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  margin-right: 4px;
+}
+
+.flt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.flt-chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.flt-chip:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.flt-chip.on {
+  background: #f4f8fb;
+  color: #2e4a61;
+  border-color: #f4f8fb;
+}
+
+.flt-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+.flt-count {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+.flt-reset {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.flt-hide {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .flt {
+    padding: 14px;
+    gap: 14px 20px;
+  }
+  .flt-foot {
+    margin-left: 0;
+  }
+  .flt-chip,
+  .flt-count,
+  .flt-reset,
+  .flt-label {
+    font-size: 10px;
+  }
+}
