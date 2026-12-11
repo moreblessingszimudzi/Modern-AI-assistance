@@ -462,3 +462,6 @@ document.querySelectorAll(".jumper").forEach((img) => {
   );
   io.observe(footer.querySelector(".f-mountain"));
 })();
+document.head.appendChild(
+  Object.assign(document.createElement("script"), { src: "newsletter.js" }),
+);

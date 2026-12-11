@@ -1,0 +1,79 @@
+/* menu.css: hamburger button + full-screen mobile menu. Loaded automatically by menu.js. */
+.sq-btn.menu-btn {
+  display: none;
+}
+@media (max-width: 900px) {
+  .sq-btn.menu-btn {
+    display: grid;
+  }
+}
+
+.mnav {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 6% 32px;
+  overflow-y: auto;
+  background: var(--dark);
+  color: var(--white);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s 0.4s;
+}
+.mnav.open {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s;
+}
+
+.mnav-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mnav-close {
+  font-size: 22px;
+  padding: 4px 8px;
+}
+
+.mnav-links {
+  display: flex;
+  flex-direction: column;
+  margin: 7vh 0 auto;
+}
+.mnav-links a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-size: clamp(34px, 11vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.mnav-links a small {
+  font:
+    500 10px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.1em;
+  opacity: 0.55;
+}
+.mnav-links a.active {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+.mnav-foot {
+  margin-top: 28px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
