@@ -44,16 +44,22 @@
     menu.classList.toggle("open", on);
     menu.setAttribute("aria-hidden", String(!on));
     btn.setAttribute("aria-expanded", String(on));
+    menu.inert = !on;
     document.body.style.overflow = on ? "hidden" : "";
   }
 
+  set(false);
   btn.addEventListener("click", () => set(true));
   menu.addEventListener("click", (e) => {
     if (e.target.closest(".mnav-close") || e.target.closest(".mnav-links a"))
       set(false);
   });
   document.addEventListener("keydown", (e) => e.key === "Escape" && set(false));
-  window
-    .matchMedia("(min-width: 901px)")
-    .addEventListener("change", (e) => e.matches && set(false));
+  const desktopQuery = window.matchMedia("(min-width: 901px)");
+  const closeOnDesktop = (e) => e.matches && set(false);
+  if (desktopQuery.addEventListener) {
+    desktopQuery.addEventListener("change", closeOnDesktop);
+  } else {
+    desktopQuery.addListener(closeOnDesktop);
+  }
 })();

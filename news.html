@@ -192,5 +192,15 @@
     <script src="search.js"></script>
     <script src="menu.js"></script>
     <script src="newsletter.js"></script>
+    <script>
+      document
+        .querySelector('a[href="#footer"]')
+        .addEventListener("click", () => {
+          setTimeout(
+            () => document.querySelector("#newsForm input").focus(),
+            700,
+          );
+        });
+    </script>
   </body>
 </html>
