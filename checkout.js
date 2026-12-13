@@ -1,9 +1,19 @@
 /* checkout.js: turns the CHECKOUT button into an order form.
-   The order is emailed to you through Web3Forms (same key as the newsletter).
-   It does NOT take payment: you confirm stock, delivery and payment with the customer. */
+   On submit it (1) opens WhatsApp with the order typed in, and (2) emails the order to you
+   through Web3Forms as a backup. It does NOT take payment. */
 (() => {
   const ACCESS_KEY = "06aeb3d5-8a5b-40b2-b138-7c6cdca481a6";
+
+  // YOUR WhatsApp number: country code + number, digits only. No +, spaces or leading 0.
+  // Example: 082 123 4567 in South Africa becomes 27821234567
+  const WHATSAPP_NUMBER = "27697126963";
+
   const CART_KEY = "frzn-cart";
+  const waOn = /^\d{8,15}$/.test(WHATSAPP_NUMBER); // false until you add a real number
+  if (!waOn)
+    console.warn(
+      "checkout.js: add your WhatsApp number to WHATSAPP_NUMBER to turn WhatsApp on.",
+    );
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
@@ -48,6 +58,9 @@
 
   function render() {
     const total = current.reduce((a, i) => a + i.price * i.qty, 0);
+    const note = waOn
+      ? "WHATSAPP WILL OPEN WITH YOUR ORDER. TAP SEND IN WHATSAPP TO FINISH. NO PAYMENT IS TAKEN NOW. WE WILL CONFIRM STOCK, DELIVERY COST AND PAYMENT. YOUR DETAILS ARE USED TO PROCESS THIS ORDER."
+      : "THIS SENDS YOUR ORDER REQUEST TO US. NO PAYMENT IS TAKEN NOW. WE WILL CONTACT YOU TO CONFIRM STOCK, DELIVERY COST AND PAYMENT. YOUR DETAILS ARE USED TO PROCESS THIS ORDER.";
     box.innerHTML = `
       <div class="co-bg"></div>
       <div class="co-panel mono">
@@ -70,8 +83,8 @@
           <label class="co-field"><span>PHONE</span><input name="phone" type="tel" required autocomplete="tel"></label>
           <label class="co-field"><span>DELIVERY ADDRESS</span><textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
           <label class="co-field"><span>NOTES (OPTIONAL)</span><input name="notes"></label>
-          <p class="co-note">THIS SENDS YOUR ORDER REQUEST TO US. NO PAYMENT IS TAKEN NOW. WE WILL CONTACT YOU TO CONFIRM STOCK, DELIVERY COST AND PAYMENT. YOUR DETAILS ARE USED TO PROCESS THIS ORDER.</p>
-          <button class="co-submit" type="submit">PLACE ORDER REQUEST</button>
+          <p class="co-note">${note}</p>
+          <button class="co-submit" type="submit">${waOn ? "ORDER ON WHATSAPP" : "PLACE ORDER REQUEST"}</button>
           <p class="co-msg"></p>
         </form>
       </div>`;
@@ -110,13 +123,22 @@
           `${n + 1}. ${i.name}${i.options ? " (" + i.options + ")" : ""} x${i.qty} = ${money(i.price * i.qty)}`,
       )
       .join("\n");
-    const message =
-      `ORDER ${ref}\n\n${lines}\n\nTOTAL: ${money(total)} (delivery not included)\n\n` +
-      `NAME: ${f.name}\nEMAIL: ${f.email}\nPHONE: ${f.phone}\nADDRESS: ${f.address}\nNOTES: ${f.notes || "-"}`;
+    const body =
+      `${lines}\n\nTOTAL: ${money(total)} (delivery not included)\n\n` +
+      `Name: ${f.name}\nPhone: ${f.phone}\nEmail: ${f.email}\nAddress: ${f.address}\nNotes: ${f.notes || "-"}`;
+    const waUrl = waOn
+      ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`*New FRZN order ${ref}*\n\n${body}`)}`
+      : "";
 
     sending = true;
     btn.disabled = true;
     msg.textContent = "SENDING...";
+
+    // Open WhatsApp straight away, while the click still counts (browsers block it after a delay).
+    const waOpened = waOn && !!window.open(waUrl, "_blank");
+
+    // Backup: email the order to yourself.
+    let emailOk = false;
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -131,32 +153,44 @@
           name: f.name,
           email: f.email,
           phone: f.phone,
-          message: message,
+          message: `ORDER ${ref}\n\n${body}`,
         }),
       });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.message || "send failed");
-
-      // success: empty the cart (cart.js listens for this event) and show the confirmation
-      try {
-        localStorage.setItem(CART_KEY, "[]");
-      } catch (err) {}
-      window.dispatchEvent(
-        new StorageEvent("storage", { key: CART_KEY, newValue: "[]" }),
-      );
-      form.parentElement.innerHTML = `
-        <div class="co-done">
-          <h3>ORDER RECEIVED</h3>
-          <p>REFERENCE ${ref}<br>WE WILL CONTACT YOU SHORTLY TO CONFIRM YOUR ORDER AND ARRANGE PAYMENT.</p>
-          <button class="co-close">CLOSE</button>
-        </div>`;
+      emailOk = !!(await res.json()).success;
     } catch (err) {
-      console.error("Checkout error:", err);
+      console.error("Checkout email error:", err);
+    }
+    sending = false;
+
+    if (!emailOk && !waOpened) {
       msg.textContent = "COULD NOT SEND. CHECK YOUR CONNECTION AND TRY AGAIN.";
       btn.disabled = false;
-    } finally {
-      sending = false;
+      return;
     }
+
+    // Success: empty the cart (cart.js listens for this event) and show the confirmation.
+    try {
+      localStorage.setItem(CART_KEY, "[]");
+    } catch (err) {}
+    window.dispatchEvent(
+      new StorageEvent("storage", { key: CART_KEY, newValue: "[]" }),
+    );
+
+    const text = !waOn
+      ? "WE WILL CONTACT YOU SHORTLY TO CONFIRM YOUR ORDER AND ARRANGE PAYMENT."
+      : waOpened
+        ? "WHATSAPP OPENED WITH YOUR ORDER. TAP SEND IN WHATSAPP TO FINISH."
+        : "TAP THE BUTTON BELOW TO SEND YOUR ORDER ON WHATSAPP.";
+    const waBtn = waOn
+      ? `<a class="co-close" href="${waUrl}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:10px">${waOpened ? "OPEN WHATSAPP AGAIN" : "SEND ON WHATSAPP"}</a>`
+      : "";
+    form.parentElement.innerHTML = `
+      <div class="co-done">
+        <h3>ORDER RECEIVED</h3>
+        <p>REFERENCE ${ref}<br>${text}</p>
+        ${waBtn}
+        <button class="co-close">CLOSE</button>
+      </div>`;
   }
 
   // Capture phase: runs before cart.js, so we can replace its "coming soon" message.
